@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Мастер Багетов — Бета v1.2</title>
+<style>
+  :root {
+    --bg: #fdfaf5;
+    --card: #ffffff;
+    --text: #2c221e;
+    --muted: #7a6a60;
+    --accent: #c86d2d;
+    --accent-hover: #a8561d;
+    --accent-light: #fdf0e6;
+    --border: #e8ded3;
+    --success: #2e7d4f;
+    --success-light: #eaf6ef;
+    --warn: #b45309;
+    --warn-light: #fef3c7;
+    --radius: 16px;
+    --shadow: 0 4px 16px rgba(44, 34, 30, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .container {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 16px 16px 40px;
+  }
+  header {
+    text-align: center;
+    padding: 12px 0 20px;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+  .subtitle {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .field-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .btn-group {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .btn-group.three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .opt-btn {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s ease;
+  }
+  .opt-btn small {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .opt-btn.active {
+    background: var(--accent-light);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .opt-btn.active small {
+    color: var(--accent);
+  }
+  .slider-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .slider-val {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    margin-bottom: 14px;
+    height: 6px;
+  }
+  .checklist-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 0;
+    cursor: pointer;
+  }
+  .check-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    margin: 0;
+  }
+  .req-badge {
+    font-size: 10px;
+    background: var(--warn-light);
+    color: var(--warn);
+    padding: 2px 6px;
+    border-radius: 6px;
+    margin-left: auto;
+  }
+  .opt-badge {
+    font-size: 10px;
+    background: var(--border);
+    color: var(--muted);
+    padding: 2px 6px;
+    border-radius: 6px;
+    margin-left: auto;
+  }
+  .recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .ing-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .ing-name {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .ing-val {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text);
+    margin-top: 2px;
+  }
+  .ing-note {
+    font-size: 11px;
+    color: var(--accent);
+    margin-top: 2px;
+  }
+  .primary-btn {
+    width: 100%;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(200, 109, 45, 0.3);
+    transition: background 0.15s;
+  }
+  .primary-btn:active {
+    background: var(--accent-hover);
+  }
+  .secondary-btn {
+    width: 100%;
+    background: #fff;
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  .hidden { display: none !important; }
+
+  /* Stepper UI */
+  .progress-wrap {
+    margin-bottom: 16px;
+  }
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .progress-bar {
+    height: 8px;
+    background: var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 10%;
+    transition: width 0.3s ease;
+  }
+  .step-tag {
+    display: inline-block;
+    background: var(--success-light);
+    color: var(--success);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+  .step-title {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0 0 12px;
+  }
+  .tip-list {
+    margin: 0 0 14px;
+    padding-left: 18px;
+  }
+  .tip-list li {
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+  .alert-box {
+    background: var(--warn-light);
+    border-left: 4px solid var(--warn);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #78350f;
+    margin-bottom: 14px;
+  }
+  .pause-box {
+    background: var(--success-light);
+    border-left: 4px solid var(--success);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #14532d;
+    margin-bottom: 14px;
+  }
+  .timer-card {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .timer-display {
+    font-size: 36px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 1px;
+    margin: 4px 0;
+  }
+  .timer-meta {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .timer-btns {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+  }
+  .t-btn {
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: none;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .t-start { background: var(--accent); color: #fff; }
+  .t-reset { background: var(--border); color: var(--text); }
+  .nav-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="badge">Бета v1.2 • Пошаговый пекарь</div>
+    <h1>🥖 Мастер Багетов</h1>
+    <p class="subtitle">Настроим рецепт под твою кухню и проведём по таймеру</p>
+  </header>
+
+  <!-- ЭКРАН 1: НАСТРОЙКА КУХНИ -->
+  <div id="setup-screen">
+    <div class="card">
+      <div class="card-title">1. Мука и добавки</div>
+      
+      <div class="slider-row">
+        <span class="field-label" style="margin:0;">Вес муки (багет ~250–280 г теста)</span>
+        <span class="slider-val" id="flour-val">500 г (~3 баг.)</span>
+      </div>
+      <input type="range" id="flour-slider" min="300" max="1500" step="50" value="500" oninput="recalc()">
+
+      <span class="field-label">Белок на пачке (г на 100 г в таблице БЖУ)</span>
+      <div class="btn-group three" id="protein-group">
+        <button class="opt-btn active" data-val="10.3" onclick="selectOpt('protein', this)">10,3 г<small>Обычная в/с</small></button>
+        <button class="opt-btn" data-val="12.0" onclick="selectOpt('protein', this)">12,0 г<small>Сильная</small></button>
+        <button class="opt-btn" data-val="13.0" onclick="selectOpt('protein', this)">13+ г<small>Манитоба</small></button>
+      </div>
+
+      <span class="field-label">Сухой пшеничный глютен (клейковина)</span>
+      <div class="btn-group" id="gluten-group">
+        <button class="opt-btn active" data-val="no" onclick="selectOpt('gluten', this)">Нет<small>Печём на чистой муке</small></button>
+        <button class="opt-btn" data-val="yes" onclick="selectOpt('gluten', this)">Есть<small>Усилим слабую муку</small></button>
+      </div>
+
+      <span class="field-label">Какие у тебя дрожжи?</span>
+      <div class="btn-group" id="yeast-group">
+        <button class="opt-btn active" data-val="dry" onclick="selectOpt('yeast', this)">Сухие<small>Инстантные / быстрод.</small></button>
+        <button class="opt-btn" data-val="fresh" onclick="selectOpt('yeast', this)">Свежие<small>Прессованные</small></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">2. Духовка и противни</div>
+
+      <span class="field-label">Тип духовки</span>
+      <div class="btn-group" id="oven-group">
+        <button class="opt-btn active" data-val="gas" onclick="selectOpt('oven', this)">Газовая<small>Перекладка на решётку</small></button>
+        <button class="opt-btn" data-val="elec" onclick="selectOpt('oven', this)">Электрическая<small>Верх-низ нагрев</small></button>
+      </div>
+
+      <span class="field-label">Конвекция (режим с вентилятором)</span>
+      <div class="btn-group" id="convection-group">
+        <button class="opt-btn active" data-val="no" onclick="selectOpt('convection', this)">Нет / не включаю<small>Классический нагрев</small></button>
+        <button class="opt-btn" data-val="yes" onclick="selectOpt('convection', this)">Есть конвекция<small>Включаем на допекании</small></button>
+      </div>
+
+      <div class="slider-row">
+        <span class="field-label" style="margin:0;">Макс. температура духовки</span>
+        <span class="slider-val" id="temp-val">230 °C</span>
+      </div>
+      <input type="range" id="temp-slider" min="200" max="280" step="10" value="230" oninput="recalc()">
+
+      <span class="field-label">Поверхность для выпечки</span>
+      <div class="btn-group" id="pan-group">
+        <button class="opt-btn active" data-val="flat" onclick="selectOpt('pan', this)">Плоский лист / коврик<small>Без желобков (70% воды)</small></button>
+        <button class="opt-btn" data-val="groove" onclick="selectOpt('pan', this)">Форма с желобками<small>Перфорированная (75%)</small></button>
+      </div>
+
+      <span class="field-label">Что есть внутри духовки (противни и решётка)</span>
+      <div class="btn-group" id="trays-group">
+        <button class="opt-btn active" data-val="two_trays" onclick="selectOpt('trays', this)">2 противня + решётка<small>1 под багеты + 1 под пар</small></button>
+        <button class="opt-btn" data-val="one_tray" onclick="selectOpt('trays', this)">1 противень + решётка<small>Пар в миске/сковороде</small></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">3. Инвентарь и план выпечки</div>
+
+      <span class="field-label">Замес теста</span>
+      <div class="btn-group" id="mixer-group">
+        <button class="opt-btn active" data-val="mixer" onclick="selectOpt('mixer', this)">Планетарный миксер<small>Контроль 1–2 скорости</small></button>
+        <button class="opt-btn" data-val="hand" onclick="selectOpt('mixer', this)">Ручной замес<small>Складываниями</small></button>
+      </div>
+
+      <span class="field-label">План выпечки</span>
+      <div class="btn-group" id="plan-group">
+        <button class="opt-btn active" data-val="today" onclick="selectOpt('plan', this)">Печём сегодня<small>Полный цикл за ~4 часа</small></button>
+        <button class="opt-btn" data-val="cold" onclick="selectOpt('plan', this)">На завтра (холод)<small>Ночь в холодильнике</small></button>
+      </div>
+
+      <span class="field-label">Чек-лист мелочей на столе (отметь перед стартом)</span>
+      <div class="checklist-box">
+        <label class="check-item">
+          <input type="checkbox" id="chk-scales" checked>
+          <span>Кухонные весы (точность до 1 г)</span>
+          <span class="req-badge">Обязательно</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="chk-thermo" checked>
+          <span>Электронный термометр (для воды и теста)</span>
+          <span class="req-badge">Обязательно</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="chk-scraper" checked>
+          <span>Скребок для теста (удобно делить и подворачивать)</span>
+          <span class="opt-badge">По желанию</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Твоя точная рецептура</div>
+      <div class="recipe-grid" id="recipe-output"></div>
+    </div>
+
+    <button class="primary-btn" onclick="startBaking()">🔥 Начать выпечку по шагам</button>
+  </div>
+
+  <!-- ЭКРАН 2: ПОШАГОВЫЙ ПЕКАРЬ -->
+  <div id="baking-screen" class="hidden">
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span id="step-counter">Шаг 1 из 8</span>
+        <span id="step-percent">12%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="step-tag" id="step-phase">Подготовка</div>
+      <h2 class="step-title" id="step-title">Заголовок шага</h2>
+      
+      <div id="step-alert" class="alert-box hidden"></div>
+      <ul class="tip-list" id="step-tips"></ul>
+      <div id="step-pause" class="pause-box hidden"></div>
+
+      <!-- Таймер -->
+      <div id="timer-box" class="timer-card hidden">
+        <div style="font-size:12px; font-weight:700; color:var(--muted);" id="timer-label">ТАЙМЕР ЭТАПА</div>
+        <div class="timer-display" id="timer-display">00:00</div>
+        <div class="timer-meta" id="timer-times">Нажми старт, чтобы зафиксировать время финиша</div>
+        <div class="timer-btns">
+          <button class="t-btn t-start" id="timer-toggle-btn" onclick="toggleTimer()">▶ Старт</button>
+          <button class="t-btn t-reset" onclick="resetTimer()">↺ Сброс</button>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="secondary-btn" style="margin:0;" onclick="prevStep()">← Назад</button>
+        <button class="primary-btn" id="next-btn" onclick="nextStep()">Готово, дальше →</button>
+      </div>
+    </div>
+
+    <button class="secondary-btn" onclick="backToSetup()">⚙ Изменить параметры и рецепт</button>
+  </div>
+</div>
+
+<script>
+  const state = {
+    flour: 500,
+    protein: 10.3,
+    gluten: 'no',
+    yeast: 'dry',
+    oven: 'gas',
+    convection: 'no',
+    maxTemp: 230,
+    pan: 'flat',
+    trays: 'two_trays',
+    mixer: 'mixer',
+    plan: 'today',
+    hasScraper: true,
+    recipe: {},
+    steps: [],
+    currentStep: 0
+  };
+
+  let timerInterval = null;
+  let timerSeconds = 0;
+  let timerInitial = 0;
+  let timerRunning = false;
+
+  function selectOpt(key, btn) {
+    state[key] = btn.dataset.val;
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    recalc();
+  }
+
+  function recalc() {
+    state.flour = parseInt(document.getElementById('flour-slider').value, 10);
+    state.maxTemp = parseInt(document.getElementById('temp-slider').value, 10);
+
+    const baguettes = Math.max(2, Math.round((state.flour * 1.72) / 270));
+    document.getElementById('flour-val').textContent = `${state.flour} г (~${baguettes} баг.)`;
+    document.getElementById('temp-val').textContent = `${state.maxTemp} °C`;
+
+    // Расчёт гидратации
+    let hydration = state.pan === 'groove' ? 75 : 70;
+    if (state.protein >= 12.0 && state.pan === 'groove') hydration = 76;
+    if (state.protein >= 13.0) hydration += 2;
+
+    // Сухой глютен
+    let addedGluten = 0;
+    if (state.gluten === 'yes' && state.protein < 12.0) {
+      addedGluten = Math.round(state.flour * 0.018);
+      hydration += 2;
+    }
+
+    const water = Math.round(state.flour * (hydration / 100));
+    const salt = Math.round(state.flour * 0.02);
+    const dryYeast = state.plan === 'cold'
+      ? +(state.flour * 0.004).toFixed(1)
+      : +(state.flour * 0.007).toFixed(1);
+    const yeastWeight = state.yeast === 'dry' ? dryYeast : Math.round(dryYeast * 3);
+    const oil = state.pan === 'flat' ? Math.max(1, Math.round(state.flour / 500)) : 0;
+    const sugar = state.maxTemp <= 220 ? Math.max(3, Math.round(state.flour * 0.008)) : 0;
+
+    state.recipe = {
+      flour: state.flour,
+      water,
+      hydration,
+      salt,
+      yeastWeight,
+      yeastLabel: state.yeast === 'dry' ? 'Дрожжи сухие' : 'Дрожжи свежие',
+      addedGluten,
+      oil,
+      sugar,
+      baguettes
+    };
+
+    const grid = document.getElementById('recipe-output');
+    grid.innerHTML = `
+      <div class="ing-box">
+        <div class="ing-name">Мука пшеничная</div>
+        <div class="ing-val">${state.flour} г</div>
+        <div class="ing-note">Белок ${state.protein} г</div>
+      </div>
+      <div class="ing-box">
+        <div class="ing-name">Вода (30–32 °C)</div>
+        <div class="ing-val">${water} мл</div>
+        <div class="ing-note">Гидратация ${hydration}%</div>
+      </div>
+      <div class="ing-box">
+        <div class="ing-name">${state.recipe.yeastLabel}</div>
+        <div class="ing-val">${yeastWeight} г</div>
+        <div class="ing-note">${state.plan === 'cold' ? 'Под холодную ночь' : 'На сегодня'}</div>
+      </div>
+      <div class="ing-box">
+        <div class="ing-name">Соль мелкая</div>
+        <div class="ing-val">${salt} г</div>
+        <div class="ing-note">2% от муки</div>
+      </div>
+      ${addedGluten > 0 ? `
+      <div class="ing-box">
+        <div class="ing-name">Сухой глютен</div>
+        <div class="ing-val">${addedGluten} г</div>
+        <div class="ing-note">Смешать с сухой мукой</div>
+      </div>` : ''}
+      ${oil > 0 ? `
+      <div class="ing-box">
+        <div class="ing-name">Растительное масло</div>
+        <div class="ing-val">${oil} ст. л.</div>
+        <div class="ing-note">Держит форму на листе</div>
+      </div>` : ''}
+      ${sugar > 0 ? `
+      <div class="ing-box">
+        <div class="ing-name">Сахар или мёд</div>
+        <div class="ing-val">${sugar} г</div>
+        <div class="ing-note">Для румянца при ${state.maxTemp} °C</div>
+      </div>` : ''}
+    `;
+  }
+
+  function buildSteps() {
+    state.hasScraper = document.getElementById('chk-scraper').checked;
+    const r = state.recipe;
+    const isGas = state.oven === 'gas';
+    const hasConv = state.convection === 'yes';
+    const isMixer = state.mixer === 'mixer';
+    const isGroove = state.pan === 'groove';
+    const isCold = state.plan === 'cold';
+    const twoTrays = state.trays === 'two_trays';
+    const tMax = state.maxTemp;
+
+    const bakeFirstStageTemp = Math.min(tMax, 250);
+    // При конвекции температуру на втором этапе снижаем на 15-20 °C, чтобы не пересушить корку
+    let bakeSecondStageTemp = tMax >= 240 ? 225 : tMax;
+    if (hasConv) {
+      bakeSecondStageTemp = Math.max(200, bakeSecondStageTemp - 15);
+    }
+    const secondStageMin = tMax <= 220 && !hasConv ? 13 : (tMax >= 250 || hasConv ? 8 : 10);
+
+    const steamVesselText = twoTrays
+      ? "второй пустой противень на нижний уровень"
+      : "старую чугунную сковороду или металлическую миску на дно/решётку (стекло и керамику не ставь — лопнут от кипятка!)";
+
+    const mainBakeBaseText = isGroove
+      ? "включи духовку без противней — форма с желобками встанет прямо на решётку"
+      : (twoTrays
+          ? "поставь на средний уровень перевёрнутый вверх дном противень (он заменит пекарский камень)"
+          : "поставь единственный противень перевёрнутым вверх дном на средний уровень");
+
+    state.steps = [
+      {
+        phase: "Шаг 1 • Замес",
+        title: "Соединяем ингредиенты и замешиваем тесто",
+        alert: isMixer
+          ? "⚠️ Следи за корпусом миксера! Работай строго на 1–2 скорости, не перегревай мотор."
+          : "⚠️ Тесто влажное — не подсыпай лишнюю муку, смачивай руки водой.",
+        tips: [
+          `Отмерь на весах <b>${r.flour} г муки</b>${r.addedGluten ? ` + <b>${r.addedGluten} г сухого глютена</b>` : ''} и <b>${r.yeastWeight} г дрожжей</b>.`,
+          `Проверь электронным термометром воду: нужно ровно <b>${r.water} мл при 30–32 °C</b>. Влей в муку, перемешай до исчезновения сухих комков и оставь на 15 минут (аутолиз).`,
+          `Добавь <b>${r.salt} г соли</b>${r.oil ? `, <b>${r.oil} ст. л. растительного масла</b>` : ''}${r.sugar ? ` и <b>${r.sugar} г сахара/мёда</b>` : ''}. Вымешивай ${isMixer ? '6–8 минут на 1–2 скорости' : '8–10 минут методом отбивания/складывания'}.`,
+          `<b>Тест на глютеновое окно:</b> отщипни кусочек теста влажными пальцами и растяни — должна получиться тонкая полупрозрачная плёнка без разрывов.`
+        ],
+        pause: "🌡️ Замерь щупом температуру теста после замеса: идеал 25–27 °C. Если нагрелось до 28–30 °C — сократи время брожения на 15–20 минут.",
+        timerMin: 8,
+        timerLabel: "Таймер активного замеса"
+      },
+      {
+        phase: "Шаг 2 • Брожение и обминки",
+        title: "Первичное брожение и складывание «конвертом»",
+        alert: isGroove
+          ? "Так как у тебя высокая влажность (75%+), сделай на 1 складывание больше для упругости каркаса."
+          : "",
+        tips: [
+          "Переложи тесто в смазанную каплей масла миску и накрой плёнкой или крышкой.",
+          `Каждые 30 минут делай <b>складывание «конвертом»</b> прямо в миске мокрыми руками (подтяни край вверх и сложи к центру с 4 сторон). Всего ${isGroove ? '3 складывания' : '2 складывания'}.`,
+          isCold
+            ? "После 1,5 часов при комнатной температуре убери тесто в холодильник (+4 °C) на 12–24 часа."
+            : "Общее время брожения при комнатной температуре — около 1,5–2 часов (тесто должно вырасти в 2 раза и покрыться пузырями)."
+        ],
+        pause: "🧽 Полезная пауза: прямо сейчас помой чашу и крюк миксера прохладной водой (горячая заварит клейковину и тесто прилипнет намертво).",
+        timerMin: 30,
+        timerLabel: "Таймер до первой обминки"
+      },
+      {
+        phase: "Шаг 3 • Деление и предформовка",
+        title: "Делим по весам и катаем пухлые валики",
+        alert: isCold ? "❄️ Тесто из холодильника должно согреться на столе 30–40 минут перед делением." : "",
+        tips: [
+          `Слегка припыли стол мукой и аккуратно вывали тесто${state.hasScraper ? ', помогая себе скребком, чтобы не тянуть и не рвать клейковину' : ', не сдувая крупные пузыри'}.`,
+          `Раздели тесто ${state.hasScraper ? 'скребком' : 'острым ножом'} строго по весам на <b>${r.baguettes} равных куска</b> (примерно по ${Math.round((r.flour + r.water + r.salt)/r.baguettes)} г).`,
+          "<b>Правило довесков:</b> крупные довески прячь внутрь при скручивании, а мелкие обрезки не прилепляй сверху (они отвалятся при выпечке).",
+          "Сверни каждый кусок в <b>короткий пухлый валик длиной 15–18 см</b> (не 30 см! При финальной скрутке в 3 оборота он сам удлинится)."
+        ],
+        pause: "Накрой валики полотенцем и дай отдохнуть ровно 10 минут, чтобы клейковина расслабилась.",
+        timerMin: 10,
+        timerLabel: "Таймер отдыха после предформовки"
+      },
+      {
+        phase: "Шаг 4 • Окончательная формовка",
+        title: "Скручиваем багеты («гладим как кошку»)",
+        alert: "⚠️ Обязательно смахни кисточкой или рукой лишнюю муку с внутренней стороны пласта, иначе внутри багета будут непропечённые слои рулета!",
+        tips: [
+          "Аккуратно расплющи валик ладонью в прямоугольник, не выдавливая весь газ.",
+          "Скручивай нежно, <b>без силового сдавливания воздуха</b>, запечатывая каждый оборот ребром ладони.",
+          "Защипни финальный шов и раскатай заготовку от центра к краям <b>невесомым касанием ладоней («как гладить кошку»)</b>, не растягивая тесто как резинку.",
+          isGroove
+            ? "Переложи швом вниз в припылённую форму с желобками."
+            : "Переложи швом вниз на припылённый силиконовый коврик или пергамент, сделав между багетами складки из полотенца."
+        ],
+        pause: `🔥 Разогрей духовку до <b>${bakeFirstStageTemp} °C</b> (режим верх-низ, <b>БЕЗ конвекции</b> на первом этапе!): ${mainBakeBaseText}, а для пара поставь ${steamVesselText}.`,
+        timerMin: 0
+      },
+      {
+        phase: "Шаг 5 • Финальная расстойка",
+        title: "Ждём подъёма и проверяем пальцевым тестом",
+        alert: "Накрывай заготовки сухим льняным/хб полотенцем (плёнка без масла прилипнет и порвёт верхний слой).",
+        tips: [
+          "Расстойка займёт 35–45 минут в зависимости от температуры на кухне.",
+          "<b>Пальцевый тест готовности:</b> мягко нажми подушечкой пальца сбоку на багет. Если ямка возвращается медленно за <b>3–5 секунд</b> — пора сажать в печь! Если отскакивает мгновенно — дай постоять ещё 10 минут."
+        ],
+        pause: `☕ Пока багеты подходят: убедись, что духовка прогрелась до <b>${bakeFirstStageTemp} °C</b>${hasConv ? ' (вентилятор пока выключен!)' : ''}, вскипяти чайник (200 мл крутого кипятка) и приготовь лезвие.`,
+        timerMin: 35,
+        timerLabel: "Таймер расстойки (проверь на 35-й минуте)"
+      },
+      {
+        phase: "Шаг 6 • Надрезы и посадка с паром",
+        title: `Выпечка с паром при ${bakeFirstStageTemp} °C`,
+        alert: hasConv
+          ? "⚠️ На первые 14 минут конвекцию НЕ включай — вентилятор сдует пар и мгновенно задубит корку, багет не раскроется!"
+          : "🔥 Осторожно при заливке кипятка в нижнюю ёмкость — береги руки и лицо от обжигающего пара!",
+        tips: [
+          "Сделай <b>3–4 длинных почти продольных надреза</b> острым лезвием под углом 20° к поверхности, глубиной около 0,5 см (с перекрытием на треть).",
+          isGroove
+            ? `Поставь форму с желобками на решётку в духовку (<b>${bakeFirstStageTemp} °C</b>).`
+            : `Стяни коврик с багетами с тонкого подноса/доски прямо на раскалённый перевёрнутый противень (<b>${bakeFirstStageTemp} °C</b>).`,
+          "Сразу влей <b>200 мл крутого кипятка</b> в нижнюю разогретую ёмкость для пара и быстро закрой дверцу на 14 минут."
+        ],
+        pause: "",
+        timerMin: 14,
+        timerLabel: `Таймер выпечки с паром (${bakeFirstStageTemp} °C)`
+      },
+      {
+        phase: "Шаг 7 • Допекание до каштановой корки",
+        title: isGas
+          ? "Перекладка на верхнюю решётку (газовая духовка)"
+          : (hasConv ? `Выпускаем пар и включаем конвекцию (${bakeSecondStageTemp} °C)` : `Выпускаем пар и допекаем при ${bakeSecondStageTemp} °C`),
+        alert: isGas
+          ? "⚠️ ВАЖНО ДЛЯ ГАЗОВОЙ ДУХОВКИ: убери ОБА противня (и паровой, и верхний лист), иначе низ сгорит, а верх останется бледным!"
+          : "Аккуратно приоткрой дверцу, выпусти остатки пара и убери ёмкость с водой.",
+        tips: isGas
+          ? [
+              "Вынь ёмкость для пара и верхний противень.",
+              "Переложи багеты (прямо на коврике или голыми) на <b>голую решётку на самый верхний уровень</b> под свод камеры.",
+              `${hasConv ? `Включи <b>конвекцию</b>, установи <b>${bakeSecondStageTemp} °C</b> и допекай` : `Допекай при <b>${bakeSecondStageTemp} °C</b>`} ещё <b>${secondStageMin} минут</b> до глубокого золотисто-каштанового цвета.`
+            ]
+          : [
+              "Убери нижнюю ёмкость с остатками воды.",
+              `${hasConv ? `Включи <b>конвекцию</b> и снизь температуру до <b>${bakeSecondStageTemp} °C</b> — обдув даст идеальный равномерный колер и хруст.` : (tMax >= 240 ? `Снизь температуру до <b>${bakeSecondStageTemp} °C</b>.` : `Продолжай выпекать на <b>${bakeSecondStageTemp} °C</b>.`)}`,
+              `Допекай ещё <b>${secondStageMin} минут</b> до глубокого золотисто-каштанового румянца.`
+            ],
+        pause: "",
+        timerMin: secondStageMin,
+        timerLabel: `Таймер допекания (${bakeSecondStageTemp} °C${hasConv ? ' + обдув' : ''})`
+      },
+      {
+        phase: "Шаг 8 • Финиш",
+        title: "Слушаем «пение» корочки и остужаем",
+        alert: "🚫 Не режь горячим! Внутри ещё идёт стабилизация мякиша — иначе он сомнётся и станет липким.",
+        tips: [
+          "Выложи готовые багеты на решётку минимум на <b>20–30 минут</b>.",
+          "В первые пару минут в тишине услышишь характерный треск («пение») остывающей хрустящей корочки — знак идеальной выпечки!",
+          "Когда багеты остынут — можно подавать к столу. Приятного аппетита!"
+        ],
+        pause: "🎉 Отличная работа! Если захочешь повторить — нажми «Изменить параметры» внизу экрана.",
+        timerMin: 20,
+        timerLabel: "Таймер остывания на решётке"
+      }
+    ];
+  }
+
+  function startBaking() {
+    const scalesOk = document.getElementById('chk-scales').checked;
+    const thermoOk = document.getElementById('chk-thermo').checked;
+    if (!scalesOk || !thermoOk) {
+      alert('Для французского багета кухонные весы и электронный термометр критически важны (точность воды до 1 г и температура 30–32 °C). Пожалуйста, подготовь их и отметь галочками!');
+      return;
+    }
+    buildSteps();
+    state.currentStep = 0;
+    document.getElementById('setup-screen').classList.add('hidden');
+    document.getElementById('baking-screen').classList.remove('hidden');
+    renderStep();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function backToSetup() {
+    stopTimer();
+    document.getElementById('baking-screen').classList.add('hidden');
+    document.getElementById('setup-screen').classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderStep() {
+    stopTimer();
+    const total = state.steps.length;
+    const idx = state.currentStep;
+    const step = state.steps[idx];
+
+    document.getElementById('step-counter').textContent = `Шаг ${idx + 1} из ${total}`;
+    const pct = Math.round(((idx + 1) / total) * 100);
+    document.getElementById('step-percent').textContent = `${pct}%`;
+    document.getElementById('progress-fill').style.width = `${pct}%`;
+
+    document.getElementById('step-phase').textContent = step.phase;
+    document.getElementById('step-title').textContent = step.title;
+
+    const alertEl = document.getElementById('step-alert');
+    if (step.alert) {
+      alertEl.textContent = step.alert;
+      alertEl.classList.remove('hidden');
+    } else {
+      alertEl.classList.add('hidden');
+    }
+
+    const tipsEl = document.getElementById('step-tips');
+    tipsEl.innerHTML = step.tips.map(t => `<li>${t}</li>`).join('');
+
+    const pauseEl = document.getElementById('step-pause');
+    if (step.pause) {
+      pauseEl.innerHTML = step.pause;
+      pauseEl.classList.remove('hidden');
+    } else {
+      pauseEl.classList.add('hidden');
+    }
+
+    const timerBox = document.getElementById('timer-box');
+    if (step.timerMin && step.timerMin > 0) {
+      timerBox.classList.remove('hidden');
+      document.getElementById('timer-label').textContent = step.timerLabel || 'ТАЙМЕР ЭТАПА';
+      timerInitial = step.timerMin * 60;
+      timerSeconds = timerInitial;
+      updateTimerDisplay();
+      document.getElementById('timer-times').textContent = 'Нажми старт, чтобы зафиксировать время финиша';
+      document.getElementById('timer-toggle-btn').textContent = '▶ Старт';
+    } else {
+      timerBox.classList.add('hidden');
+    }
+
+    const nextBtn = document.getElementById('next-btn');
+    if (idx === total - 1) {
+      nextBtn.textContent = '🥖 Завершить и в начало';
+    } else {
+      nextBtn.textContent = 'Готово, дальше →';
+    }
+  }
+
+  function nextStep() {
+    if (state.currentStep < state.steps.length - 1) {
+      state.currentStep++;
+      renderStep();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      backToSetup();
+    }
+  }
+
+  function prevStep() {
+    if (state.currentStep > 0) {
+      state.currentStep--;
+      renderStep();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      backToSetup();
+    }
+  }
+
+  function updateTimerDisplay() {
+    const m = Math.floor(timerSeconds / 60);
+    const s = timerSeconds % 60;
+    document.getElementById('timer-display').textContent =
+      `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function playBeep() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      [0, 0.25, 0.5].forEach(delay => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = 880;
+        gain.gain.setValueAtTime(0.2, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.2);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + 0.2);
+      });
+    } catch (e) {}
+  }
+
+  function toggleTimer() {
+    const btn = document.getElementById('timer-toggle-btn');
+    if (timerRunning) {
+      stopTimer();
+      btn.textContent = '▶ Продолжить';
+    } else {
+      if (timerSeconds <= 0) timerSeconds = timerInitial;
+      timerRunning = true;
+      btn.textContent = '⏸ Пауза';
+      const now = new Date();
+      const end = new Date(now.getTime() + timerSeconds * 1000);
+      const fmt = d => `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      document.getElementById('timer-times').textContent = `Старт: ${fmt(now)} → Финиш: ${fmt(end)}`;
+
+      timerInterval = setInterval(() => {
+        timerSeconds--;
+        updateTimerDisplay();
+        if (timerSeconds <= 0) {
+          stopTimer();
+          btn.textContent = '✅ Время вышло!';
+          playBeep();
+        }
+      }, 1000);
+    }
+  }
+
+  function stopTimer() {
+    timerRunning = false;
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+  }
+
+  function resetTimer() {
+    stopTimer();
+    timerSeconds = timerInitial;
+    updateTimerDisplay();
+    document.getElementById('timer-toggle-btn').textContent = '▶ Старт';
+    document.getElementById('timer-times').textContent = 'Нажми старт, чтобы зафиксировать время финиша';
+  }
+
+  recalc();
+</script>
+</body>
+</html>
